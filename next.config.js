@@ -10,19 +10,17 @@ const nextConfig = {
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || 'https://apcllc.co',
     RESEND_API_KEY: process.env.RESEND_API_KEY || 'REMOVED_SECRET',
   },
-  // SWC minification is enabled by default in Next.js 13+
+  // Basic webpack config
   webpack: (config) => {
     return config;
   },
-  // Disable type checking and linting during build - CRITICAL for Netlify
+  // Disable type checking and linting during build
   typescript: {
-    // This completely disables TypeScript checking during build
     ignoreBuildErrors: true, 
   },
   eslint: {
-    // This completely disables ESLint checking during build
     ignoreDuringBuilds: true,
   },
 };
 
-module.exports = nextConfig; 
+module.exports = nextConfig;
